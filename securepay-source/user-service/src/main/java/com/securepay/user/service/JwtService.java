@@ -3,6 +3,7 @@ import com.securepay.user.model.User;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
@@ -14,6 +15,7 @@ public class JwtService {
  private final SecretKey key;
  private final long expirationMs;
 
+ @Autowired
  public JwtService(Environment environment) {
   this(environment.getProperty("JWT_SECRET",DEVELOPMENT_SECRET),
        Long.parseLong(environment.getProperty("JWT_EXPIRATION_MS","900000")));

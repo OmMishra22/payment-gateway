@@ -1,5 +1,6 @@
 package com.securepay.user.config;
 import com.securepay.user.security.JwtAuthenticationFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.*;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -10,6 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.*;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.client.RestTemplate;
+
 @Configuration
 public class SecurityConfig {
  @Bean public SecurityFilterChain filterChain(HttpSecurity http,JwtAuthenticationFilter jwtFilter)throws Exception{
@@ -17,6 +19,13 @@ public class SecurityConfig {
    .authorizeHttpRequests(a->a.requestMatchers(HttpMethod.POST,"/auth/register","/auth/login").permitAll().anyRequest().authenticated())
    .addFilterBefore(jwtFilter,UsernamePasswordAuthenticationFilter.class);
   return http.build();
+ }
+ // Prevent Spring Boot from registering this security-chain filter a second time
+ // as a container-wide servlet filter.
+ @Bean public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(JwtAuthenticationFilter filter){
+  FilterRegistrationBean<JwtAuthenticationFilter> registration=new FilterRegistrationBean<>(filter);
+  registration.setEnabled(false);
+  return registration;
  }
  @Bean public PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder(12);}
  @Bean public RestTemplate restTemplate(){
