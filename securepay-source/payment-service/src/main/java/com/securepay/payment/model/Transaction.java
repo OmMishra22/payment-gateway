@@ -20,18 +20,14 @@ public class Transaction {
     private BigDecimal amount;
     @Enumerated(EnumType.STRING)
     private TransactionState state;
-    @Column(nullable = false, unique = true, length = 64)
+    @Column(nullable = false, length = 64)
     private String correlationId;
     @Column(length = 1000)
     private String failureReason;
     private Instant createdAt;
     private Instant updatedAt;
 
-    @Version
-    private Long version;
-
     public Transaction() {}
-
     public Transaction(Long fromUserId, Long toUserId, BigDecimal amount, String correlationId) {
         this.fromUserId = fromUserId;
         this.toUserId = toUserId;
@@ -41,7 +37,6 @@ public class Transaction {
         this.createdAt = Instant.now();
         this.updatedAt = this.createdAt;
     }
-
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Long getFromUserId() { return fromUserId; }
@@ -60,6 +55,4 @@ public class Transaction {
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
-    public Long getVersion() { return version; }
-    public void setVersion(Long version) { this.version = version; }
 }
