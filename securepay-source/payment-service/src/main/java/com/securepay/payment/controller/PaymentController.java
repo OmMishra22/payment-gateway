@@ -17,11 +17,7 @@ public class PaymentController {
 
     @PostMapping
     public ResponseEntity<PaymentResponse> createPayment(@RequestBody PaymentRequest request) {
-        if (request.getCorrelationId() == null || request.getCorrelationId().isBlank()) {
-            request.setCorrelationId("corr-" + System.currentTimeMillis());
-        }
-        PaymentResponse response = sagaService.processPayment(request);
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(sagaService.processPayment(request));
     }
 
     @GetMapping("/history/{userId}")
