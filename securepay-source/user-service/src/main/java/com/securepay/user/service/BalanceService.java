@@ -43,14 +43,27 @@ public class BalanceService {
     }
 
     public ResponseEntity<User> saveUser(User user) {
-        if (user.getBalance() == null) user.setBalance(ZERO);
-        validateMoney(user.getBalance());
+        if (user.getBalance() == null) {
+            user.setBalance(ZERO);
+        }
+
+        // A newly registered customer may have a zero opening balance.
+        // Reject negative balances, and validate monetary precision for positive balances.
+        if (user.getBalance().compareTo(BigDecimal.ZERO) < 0) {
+            throw new ValidationException("Balance cannot be negative");
+        }
+        if (user.getBalance().compareTo(BigDecimal.ZERO) > 0) {
+            validateMoney(user.getBalance());
+        }
+
         user.setBalance(user.getBalance().setScale(2));
         user.setCreatedAt(System.currentTimeMillis());
         user.setUpdatedAt(System.currentTimeMillis());
+
         User savedUser = userRepository.save(user);
         if (savedUser.getBalance().compareTo(BigDecimal.ZERO) > 0) {
-            performDeposit(savedUser.getId(), savedUser.getBalance(), "Initial balance on account creation");
+            performDeposit(savedUser.getId(), savedUser.getBalance(),
+                    "Initial balance on account creation");
         }
         return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
     }
