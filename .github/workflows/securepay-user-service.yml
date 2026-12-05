@@ -1,0 +1,26 @@
+name: SecurePay User Service CI
+
+on:
+  push:
+    branches:
+      - "feat/phase-3a-financial-correctness"
+      - "feat/phase-3b-authentication-rbac"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  user-service:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Verify User Service
+        run: mvn -B -f securepay-source/user-service/pom.xml clean verify
