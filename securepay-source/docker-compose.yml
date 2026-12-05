@@ -31,8 +31,8 @@ services:
       MYSQL_USER: root
       MYSQL_PASSWORD: securepay
       MYSQL_DATABASE: userdb
-      JWT_SECRET: \${JWT_SECRET:-U2VjdXJlUGF5LURldi1Pbmx5LVNpZ25pbmctS2V5LURvLU5vdC1Vc2UtUHJvZHVjdGlvbg==}
-      JWT_EXPIRATION_MS: \${JWT_EXPIRATION_MS:-900000}
+      JWT_SECRET: ${JWT_SECRET:-U2VjdXJlUGF5LURldi1Pbmx5LVNpZ25pbmctS2V5LURvLU5vdC1Vc2UtUHJvZHVjdGlvbg==}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-900000}
       INTERNAL_SECRET: secret-key
       LEDGER_URL: http://ledger-service:8080
       LEDGER_USER: ledger
