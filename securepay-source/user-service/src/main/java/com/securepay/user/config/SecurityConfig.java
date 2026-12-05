@@ -11,12 +11,16 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.*;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.client.RestTemplate;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 public class SecurityConfig {
  @Bean public SecurityFilterChain filterChain(HttpSecurity http,JwtAuthenticationFilter jwtFilter)throws Exception{
   http.csrf(csrf->csrf.disable()).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
    .authorizeHttpRequests(a->a.requestMatchers(HttpMethod.POST,"/auth/register","/auth/login").permitAll().anyRequest().authenticated())
+   .exceptionHandling(e->e
+    .authenticationEntryPoint((request,response,exception)->response.sendError(HttpServletResponse.SC_UNAUTHORIZED,"Unauthorized"))
+    .accessDeniedHandler((request,response,exception)->response.sendError(HttpServletResponse.SC_FORBIDDEN,"Forbidden")) )
    .addFilterBefore(jwtFilter,UsernamePasswordAuthenticationFilter.class);
   return http.build();
  }
